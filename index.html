@@ -32,7 +32,7 @@ details.item{border:1px solid #ecdde6;border-radius:14px;margin:8px 0;background
 <div class="card"><h2>활용 · 데이터 관리</h2><div class="tools"><button id="csv" class="btn">CSV 내려받기</button><button id="copy" class="btn alt">통계 요약 복사</button><button id="backup" class="btn alt">백업 내보내기</button><button id="restore" class="btn alt">백업 불러오기</button></div><input id="file" type="file" accept=".json,application/json" hidden></div></section></div><div id="toast" role="status" aria-live="polite"></div><script>
 const $=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const fields=[["date","날짜"],["type","예배 종류"],["preacher","설교자"],["title","설교 제목"],["passage","설교 본문"],["p1","설교 요지 1"],["p2","설교 요지 2"],["p3","설교 요지 3"],["p4","설교 요지 4"],["reflection","나의 묵상"],["notice","교회 공지"]],key='worshipNotesWeekly_v1';
-const SYNC_URL='',SYNC_TOKEN='';
+const SYNC_URL='https://script.google.com/macros/s/AKfycbz0EMo4g2g8PXRcY3LbQnM_UybmnPhwoGHDlNyAa6ZDBAnTvap3MYj0u7VFB0qZieNVdg/exec',SYNC_TOKEN='';
 const local=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const day=s=>new Date(s+'T12:00:00'),id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
 const DATE=/^\d{4}-\d{2}-\d{2}$/,cut=(s,n)=>{s=(s||'').trim().replace(/\s+/g,' ');return s.length>n?s.slice(0,n)+'…':s};
